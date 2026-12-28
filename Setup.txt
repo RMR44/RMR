@@ -1,0 +1,41 @@
+RMR BLACK 5.0   /   PERSONAL EDITION
+
+INSTALL
+
+In your existing iPhone Home Screen app tap the profile initial, Backups & exports, Download encrypted JSON. Keep the password and backup private. Never put backups or health files on GitHub.
+
+Extract this archive on your laptop. Upload index.html and sw.js together into the root of RMR44/RMR on main, replacing both files in a single commit. Other app assets are unchanged. The food data and 3D engine are embedded in index.html.
+
+After Pages publishes, open the original iPhone icon, tap your profile initial, Updates, Check for updates, Install & reopen. If needed close the app and its Safari tabs, then reopen the original icon. Do not uninstall or clear storage. If prompted to create a new journal unexpectedly, stop and check the original Home Screen app and site address.
+
+FIRST USE
+
+Choose your dashboard layout. Reorder or hide panels with Customize. Atlas opens a simplified model of six broad groups. Drag horizontally or choose Back. Use Show 2D on slower devices. Training shows suggested sets. Your program remains editable under Profile. Performance displays a linear forecast after four sessions at the same nonzero load. It ignores changes in technique, fatigue and equipment. Compare like-for-like sessions.
+
+Nutrition > Log meal > Food library. Enter multiple terms such as chicken breast roasted. Search shows up to 45 matches. Values are per 100 g and estimates. Match cooked or raw foods, confirm values and set Amount eaten in grams. Barcode lookup is separate and searches saved labels only.
+
+RMR SYNC   /   OPTIONAL
+
+Keep the existing Apple Health shortcut named RMR Sync. Verify it uses Garmin Connect as the source for each reading. Sum today's steps and active energy in kcal. Use the latest heart rate sample in bpm. Heart sample is different from resting heart rate. Leave sleep out for now.
+
+For review, keep your existing three-field JSON and end the shortcut with Copy to Clipboard. For optional auto-save, add Current Date and Format Date with custom format yyyy-MM-dd. Use a Dictionary action with exactly these five entries. Insert actual variable tokens for each value in brackets.
+
+source     Text      RMR Sync
+date       Text      [Formatted Date]
+steps      Number    [Steps]
+active     Number    [Calories]
+heart      Number    [Heart rate]
+
+Use Get Text from Input on the dictionary and Copy to Clipboard on that text. Choose Local Only in clipboard options if available. Check the output once. It should contain a JSON object with numbers free of unit labels. Never substitute zero for missing readings.
+
+In RMR > Recovery tap Run RMR Sync. Return to the original Home Screen app within two minutes. Allow Paste if prompted. Review the result and tap Import readings. Once verified, enable Save today's tagged readings on return if you want matching results saved immediately. This replaces today's three fields. The source tag is a format check, not proof of provenance. Only run your own trusted shortcut. Lower daily totals, missing tags or different dates require review. If iOS blocks clipboard reading, tap Paste RMR Sync & review. If launching fails, manually run the shortcut first. No direct Garmin API, background access or automatic watch connection is included.
+
+RMR COACH   /   OPTIONAL
+
+On an iPhone supporting Apple Intelligence, enable it and download the on-device model. Create a shortcut named RMR Coach. Add Use Model and select On-Device. Put the Shortcut Input variable in the prompt. If unavailable, add Get Clipboard first and use its output in the prompt. Add Text, enter RMR_REPLY: and insert the response variable immediately after it. Add Copy to Clipboard for that text. Select Local Only if available.
+
+RMR AI > Ask AI > choose data > Preview selection. Review or edit the prompt before running. Run RMR Coach copies the preview to the system clipboard and invokes your shortcut. Return to RMR within two minutes. If needed tap Receive reply, or manually paste the response into Notebook. Check any recommendation before saving. This requires a configured shortcut and a supported device. It is separate from ChatGPT. The copy-for-ChatGPT option shares nothing until you paste and send the text yourself.
+
+PRIVACY
+
+Clipboard content can be available outside RMR, including via Universal Clipboard. Disable Handoff if that is unsuitable. Avoid running other clipboard actions during handoff. Local logging, charts, food search, training suggestions and the atlas work without either shortcut after offline files are ready. Keep regular encrypted backups.
