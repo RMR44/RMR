@@ -1,18 +1,70 @@
-RMR BLACK 5.0   /   PERSONAL EDITION
+RMR BLACK 10.0   /   PERSONAL EDITION
 
-INSTALL
+UPDATE FROM 9.0
 
-In your existing iPhone Home Screen app tap the profile initial, Backups & exports, Download encrypted JSON. Keep the password and backup private. Never put backups or health files on GitHub.
+1. In the original installed iPhone app open your profile initial, Backups & exports, Download encrypted JSON. Keep the backup and password private. Do not uninstall the app or clear its storage.
+2. Extract this zip. In the root of RMR44/RMR on main replace index.html and sw.js in one commit. Those are the only runtime changes from 9.0. For versions before 7.0 also upload Licenses.txt. The existing manifest and icon are unchanged. Do not upload your journal, personal data, keys or the optional Scriptable companion.
+3. After Pages publishes, use the original Home Screen icon. Open your profile initial, Updates, Check for updates, Install & reopen. Confirm 10.0 is displayed. If the app asks for a new journal unexpectedly, stop. Verify the original app icon and site address without clearing any data.
 
-Extract this archive on your laptop. Upload index.html and sw.js together into the root of RMR44/RMR on main, replacing both files in a single commit. Other app assets are unchanged. The food data and 3D engine are embedded in index.html.
+APEX   /   10.0
 
-After Pages publishes, open the original iPhone icon, tap your profile initial, Updates, Check for updates, Install & reopen. If needed close the app and its Safari tabs, then reopen the original icon. Do not uninstall or clear storage. If prompted to create a new journal unexpectedly, stop and check the original Home Screen app and site address.
+Tap Apex report on Home or use your profile initial > Apex report & settings. Scroll to Preferences for the finish, ring goals, weekly set goal and optional daily supplement prompt. Steps, sleep and weekly set defaults are display goals. They are editable, not readings. Supplement prompts appear on Home after the chosen time until a supplement note is logged. No background notifications. After saving a JSON backup, verify it in Files before marking it saved. RMR prompts again after seven days with logged training.
+
+Tap Next seven days for rolling targets. The estimate assumes your current log. The first working set and volume adapt when you add sessions. Two recovery flags hold progression. A deload or repeated declines can reduce set targets. Recommendations do not overwrite the program. Weekly coverage is based on primary-muscle sets and your editable target. Rest windows use elapsed calendar days. The 3D atlas shows groups and workload, not measured muscle growth. Body measurements, trends and photographs are in Profile > Physique. Calorie checks are rough planning aids. Review serving sizes and training conditions.
+
+In Gym Mode open Lift tools below the log button. Choose automatic advancement or pair a second scheduled movement. Pairing lasts during Gym Mode. Log a regular set, then prepare a drop, review the load and tap Log drop set. Only working sets drive progression. Warm-up estimates assume both sides are equal and 1.25, 2.5, 5, 10, 15, 20 and 25 kg plates. Smith entries labelled per side exclude the bar. Check equipment before lifting. Finish time assumes 40 seconds per remaining set plus rests. Finish > Share session card shows date, session title, sets, reps and exercise names. Share only with your intended audience.
+
+Nutrition > Log meal > UAE dining provides generic editable estimates. The built-in barcode reader matches your own saved labels. Meal photo uses the optional browser LanguageModel API with image input. Many browsers, including iPhone setups without this API, will require manual entry. No cloud fallback. Review any suggested meal before logging. Garmin, the iPhone coach shortcut and ChatGPT handoff remain optional. Setup details below.
+
+Optional passkey unlock needs WebAuthn PRF support, user verification and HTTPS. First save a backup and keep the password. Enter the journal password under Apex report > Device unlock. The browser may ask twice or leave a passkey in your password manager if setup fails. A local encrypted copy of the journal key is protected with the passkey output. Your credential provider controls sync and verification method. Remove quick unlock removes that local copy. Remove the passkey separately in your password manager. Do not host untrusted projects under the same web origin. Unlock with the password if verification is unavailable or you switch installations.
+
+USING 10.0
+
+Home uses last session data to estimate set targets. When no history exists the default is three sets per movement. Each bar fills with logged sets. Resume returns to the last logged exercise if it still has sets left, or the next incomplete planned exercise. You can change the plan under your profile, Program & deload. The symbols printed on the illustrated plates are branding. Always use the numeric weight field for your actual load.
+
+Tap the exercise name to switch lifts. When available, Previous copies your prior session’s corresponding set. Use target fills a suggestion. Confirm per-side loads for Smith movements. Only Log set records it. Undo removes your latest new set in this session. Use standard Training to review or remove older sets. Expand Sets logged to copy a set from today.
+
+Rest uses the device clock and survives a same-day restart after saving. Tap the rest badge to return from another tab. Open Rest below the log controls to change the next interval or request that the display stay awake in Gym Mode on supported devices. Turn it off to conserve battery or let the screen lock. This does not enable background alerts. Exit keeps your log and Finish creates a recap for the selected day.
+
+In Nutrition > Diary tap a saved or recent portion under Repeat a meal to log it immediately. Undo reverses the last repeat. Use the meal diary to edit portions. The Recovery page now places watch tools in Garmin & Apple Health.
+
+In RMR AI > Brief choose a quick question to preselect log categories. Inspect and edit the preview before choosing a model or copying it. No data is sent just by selecting a topic.
+
+Profile > Physique shows the month through your selected date against the previous full calendar month. Strength compares best repetitions at matched loads and RIR. The bars count primary-muscle sets, not growth.
+
+Nutrition > Diary > Meal ideas ranks saved meals and estimated plain portions that fit all four remaining targets. Set targets under Macros. Tap a suggestion to adjust the estimate, then log it yourself. Check product labels, ingredients and allergies. These are portion estimates and do not include added oils or sauces.
+
+Ask AI remembers the last three exchanges while unlocked. Choose Ask follow-up after a browser response, or type a new question after a shortcut response. Review the full preview each time, including earlier exchanges which may reference previous selections. Clear removes the conversation. Only saved Notebook entries persist.
+
+OPTIONAL GARMIN PERSONAL API COMPANION
+
+Skip this section to keep your current workflow. Do not enable this and the Apple Health import for the same readings.
+
+1. Open https://connect.garmin.com/app/settings/personalApiToken in your own browser. If eligible, generate a key. Never put it in GitHub, a shortcut, chat, an exported journal or the script text.
+2. Copy the included RMR-Garmin.js into a NEW Scriptable script called RMR Garmin. Leave the earlier RMR script untouched. Run RMR Garmin and choose Enter or replace key. Paste into the secure field. Run it again and choose Test connection. Credentials use Scriptable Keychain, so use only trusted scripts. Renew or revoke the key in Garmin Connect. Forget key deletes the companion's saved credentials.
+3. Create a shortcut called RMR Garmin Fetch. Add Scriptable > Run Script, choose RMR Garmin, set its Parameter to sync in lowercase, and leave Open When Run off. Add Copy to Clipboard with the script result as input. Enable Local Only. This replaces whatever is on the clipboard. The result contains health information. Test while unlocked after syncing the watch to Garmin Connect.
+4. Within two hours of running the shortcut, open RMR > Recovery > Garmin & Apple Health > Import companion readings. Allow Paste, review the fields and confirm. Verify the result against Garmin. Partial results are possible. No missing values become zero. This connector uses resting heart rate, separate from a heart sample.
+5. For scheduled collection, in Shortcuts > Automation > Time of Day choose a daily time after watch sync, select Run Immediately if offered and run RMR Garmin Fetch. To import on journal unlock enable Recovery > Garmin & Apple Health > Check clipboard on unlock. It reads the clipboard after unlocking, accepts newer same-day tagged results up to two hours old and updates matching fields, including manual values. Lower daily steps or active energy are skipped. Clipboard tags do not authenticate origin. Only enable this on a trusted phone. If iOS blocks access use the manual import button. Disable both the automation and the checkbox to stop.
+6. Collection requires internet and access to the Garmin Personal API. It may fail while the phone is locked. The web app does not run in the background. The last companion timestamp is the collection time. If the clipboard is replaced, rerun the shortcut. If you see HTTP 401, retry once and check key validity. If the key or API is unavailable, keep using RMR Sync below.
+
 
 FIRST USE
 
-Choose your dashboard layout. Reorder or hide panels with Customize. Atlas opens a simplified model of six broad groups. Drag horizontally or choose Back. Use Show 2D on slower devices. Training shows suggested sets. Your program remains editable under Profile. Performance displays a linear forecast after four sessions at the same nonzero load. It ignores changes in technique, fatigue and equipment. Compare like-for-like sessions.
+Only new journals show the dashboard welcome. Tap your profile initial and Dashboard settings to change the layout later.
+
+Nutrition > Macros lets you set protein, carbohydrates and fat independently. Choose 1, 5 or 10 gram steps, or type any amount. Calories move in 10 kcal steps. Use total matches calories to the three macros. Tap Save daily targets. Meal editing also has separate controls.
+
+Training shows your last set. Undo removes the latest set you just logged. Next switches exercises.
+
+Open Atlas from Home or Training > Library. Choose Full, Upper or Lower, rotate by dragging and tap a structure to identify it. Muscle selections show matching exercises below. Bones are reference landmarks. The 3D model uses BodyParts3D via open-anatomy-3d, adapted under CC BY 4.0. Credits are under Model credits and in Licenses.txt. Drag horizontally or choose Back. Use Show 2D on slower devices. Training shows suggested sets. Your program remains editable under Profile. Performance displays a linear forecast after four sessions at the same nonzero load. It ignores changes in technique, fatigue and equipment. Compare like-for-like sessions.
 
 Nutrition > Log meal > Food library. Enter multiple terms such as chicken breast roasted. Search shows up to 45 matches. Values are per 100 g and estimates. Match cooked or raw foods, confirm values and set Amount eaten in grams. Barcode lookup is separate and searches saved labels only.
+
+Training > Movement guide shows two illustrative positions for each of the 27 built-in movements. Custom names may have no illustration. These diagrams are simplified.
+
+Profile > Physique > Body trends compares 4, 12 or 26 weeks through the selected date. Weight comes from Recovery. Log your measurements below the charts. Estimates require matched dates. Fat-free mass is not a direct measure of muscle.
+
+RMR AI > Brief includes an offline nearest-neighbor estimate of first-set reps. It needs three similar transitions at the same load. RMR AI > Ask AI lets you edit your question, select categories and preview the exact prompt. The optional browser model requires a supported browser and may need an initial download. On iPhone use the RMR Coach instructions below if the browser model is unavailable. No hosted AI service or subscription is included.
 
 RMR SYNC   /   OPTIONAL
 
@@ -28,7 +80,7 @@ heart      Number    [Heart rate]
 
 Use Get Text from Input on the dictionary and Copy to Clipboard on that text. Choose Local Only in clipboard options if available. Check the output once. It should contain a JSON object with numbers free of unit labels. Never substitute zero for missing readings.
 
-In RMR > Recovery tap Run RMR Sync. Return to the original Home Screen app within two minutes. Allow Paste if prompted. Review the result and tap Import readings. Once verified, enable Save today's tagged readings on return if you want matching results saved immediately. This replaces today's three fields. The source tag is a format check, not proof of provenance. Only run your own trusted shortcut. Lower daily totals, missing tags or different dates require review. If iOS blocks clipboard reading, tap Paste RMR Sync & review. If launching fails, manually run the shortcut first. No direct Garmin API, background access or automatic watch connection is included.
+In RMR > Recovery > Garmin & Apple Health tap Run RMR Sync. Return to the original Home Screen app within two minutes. Allow Paste if prompted. Review the result and tap Import readings. Once verified, enable Save today's tagged readings on return if you want matching results saved immediately. This replaces today's three fields. The source tag is a format check, not proof of provenance. Only run your own trusted shortcut. Lower daily totals, missing tags or different dates require review. If iOS blocks clipboard reading, tap Paste RMR Sync & review. If launching fails, manually run the shortcut first. This older Apple Health shortcut operates separately from the optional companion.
 
 RMR COACH   /   OPTIONAL
 
